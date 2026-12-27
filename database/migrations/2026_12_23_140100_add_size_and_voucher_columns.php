@@ -9,8 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('carts', function (Blueprint $table) {
-            $table->string('size', 10)->default('M')->after('product_id');
-            $table->dropUnique(['user_id', 'product_id']);
             $table->unique(['user_id', 'product_id', 'size']);
         });
 
@@ -35,8 +33,7 @@ return new class extends Migration
         });
 
         Schema::table('carts', function (Blueprint $table) {
-            $table->dropUnique(['user_id', 'product_id', 'size']);
-            $table->unique(['user_id', 'product_id']);
+            $table->dropUnique('carts_user_id_product_id_size_unique');
             $table->dropColumn('size');
         });
     }
